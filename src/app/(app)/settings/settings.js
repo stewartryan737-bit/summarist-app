@@ -15,7 +15,9 @@ export function Settings() {
     subscriptionPlan,
     firebaseError,
   } = useAuth();
-  const checkout = useSearchParams().get("checkout");
+  const searchParams = useSearchParams();
+  const checkout = searchParams.get("checkout");
+  const mockCheckout = searchParams.get("mock") === "true";
 
   if (authLoading) {
     return <LoadingPage title="Loading your account..." />;
@@ -49,8 +51,9 @@ export function Settings() {
       </div>
       {checkout === "success" && (
         <p className="notice notice--success">
-          Checkout completed. Your plan will update as soon as Stripe confirms
-          it.
+          {mockCheckout
+            ? "Mock checkout completed. Your plan is active for this local test."
+            : "Checkout completed. Your plan will update as soon as Stripe confirms it."}
         </p>
       )}
       {checkout === "canceled" && (

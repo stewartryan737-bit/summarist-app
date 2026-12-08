@@ -7,14 +7,25 @@ import { ErrorNotice, SiteFooter } from "@/app/components";
 import { useAuth } from "@/app/providers";
 
 const planIcons = {
-  document: (
-    <path d="M6 2h8l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V8h4.5M8 13h8M8 17h5" />
-  ),
   plant: (
-    <path d="M12 21v-8M5 21h14v-4a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v4ZM12 13C12 8 8 6 3 6c0 5 3 7 9 7Zm0 0c0-5 4-8 9-8 0 6-3 8-9 8Z" />
+    <>
+      <path d="M12 14C5.8 14 3 10.2 3 3c6.2 0 9 3.8 9 11Zm0 0C12 7.8 15.8 3 22 3c0 7.2-3.8 11-10 11Z" />
+      <path d="M5 14h14l-1.5 8h-11L5 14Z" />
+    </>
   ),
   handshake: (
-    <path d="M2 7h3l4-2 3 2 3-2 4 2h3v8h-3l-4 3-3-1-3 1-4-3H2V7Zm6 3 4 4m-2-5 5 5" />
+    <>
+      <path d="M1.5 8h3v8h-3zm18 0h3v8h-3z" />
+      <path d="m4.5 9 3.9-3a2 2 0 0 1 2.3-.1l1.5 1 1.5-1a2 2 0 0 1 2.3.1L19.5 9v5.5l-3.8 3.7a1.7 1.7 0 0 1-2.4 0l-.5-.5-.6.5a1.7 1.7 0 0 1-2.4-.1l-.4-.4-.5.3a1.7 1.7 0 0 1-2.3-.1l-2.1-2V9Z" />
+      <path
+        d="M5 9v6m14-6v6m-11-4 3.6 2.8a1.2 1.2 0 0 0 1.6-.1l1.3-1.3m-3.6 1.2 1.2 1a1.2 1.2 0 0 0 1.6-.1l1.4-1.4"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
   ),
 };
 
@@ -70,11 +81,16 @@ const planFaqs = [
 ];
 
 export function Pricing() {
-  const { user, openAuthModal, isPremium, subscriptionPlan } = useAuth();
+  const { user, openAuthModal, isPremium, subscription, subscriptionPlan } =
+    useAuth();
   const [selectedPlan, setSelectedPlan] = useState("premium-plus");
   const [openFaq, setOpenFaq] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const isMockPaymentsEnabled =
+    process.env.NODE_ENV !== "production" &&
+    process.env.NEXT_PUBLIC_MOCK_PAYMENTS === "true";
+  const canReplaceMockPlan = isMockPaymentsEnabled && subscription?.isMock;
 
   async function startCheckout() {
     setErrorMessage("");
@@ -88,7 +104,10 @@ export function Pricing() {
 
     try {
       const token = await user.getIdToken();
-      const response = await fetch("/api/create-checkout-session", {
+      const endpoint = isMockPaymentsEnabled
+        ? "/api/mock-checkout-session"
+        : "/api/create-checkout-session";
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -132,9 +151,13 @@ export function Pricing() {
         <ul className="plan-features-row">
           {planFeatures.map((feature) => (
             <li key={feature.icon}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                {planIcons[feature.icon]}
-              </svg>
+              {feature.icon === "document" ? (
+                <Image src="/file.svg" alt="" width={48} height={48} />
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {planIcons[feature.icon]}
+                </svg>
+              )}
               <p>{feature.text}</p>
             </li>
           ))}
@@ -144,6 +167,12 @@ export function Pricing() {
           <p className="notice notice--success">
             You already have{" "}
             {subscriptionPlan === "premium-plus" ? "Premium Plus" : "Premium"}.
+          </p>
+        )}
+        {isMockPaymentsEnabled && (
+          <p className="notice">
+            Mock checkout is enabled for local testing. No payment will be
+            taken.
           </p>
         )}
         <div className="plan-options" role="radiogroup" aria-label="Plan">
@@ -184,21 +213,27 @@ export function Pricing() {
           <button
             className="btn"
             type="button"
-            disabled={isCheckingOut || isPremium}
+            disabled={isCheckingOut || (isPremium && !canReplaceMockPlan)}
             onClick={startCheckout}
           >
             {isCheckingOut
-              ? "Opening secure checkout..."
-              : isPremium
-                ? "You are already subscribed"
-                : selectedPlan === "premium-plus"
-                  ? "Start your free 7-day trial"
-                  : "Start your first month"}
+              ? isMockPaymentsEnabled
+                ? "Activating mock plan..."
+                : "Opening secure checkout..."
+              : isMockPaymentsEnabled
+                ? "Simulate checkout success"
+                : isPremium
+                  ? "You are already subscribed"
+                  : selectedPlan === "premium-plus"
+                    ? "Start your free 7-day trial"
+                    : "Start your first month"}
           </button>
           <p>
-            {selectedPlan === "premium-plus"
-              ? "Cancel your trial at any time before it ends, and you won't be charged."
-              : "30-day money back guarantee, no questions asked."}
+            {isMockPaymentsEnabled
+              ? "Choose either plan and simulate checkout to activate it for local testing."
+              : selectedPlan === "premium-plus"
+                ? "Cancel your trial at any time before it ends, and you won't be charged."
+                : "30-day money back guarantee, no questions asked."}
           </p>
         </div>
         <section className="plan-faq">

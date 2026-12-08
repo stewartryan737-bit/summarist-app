@@ -24,31 +24,31 @@ export function Library() {
   }
 
   return (
-    <div className="screen">
-      <div className="screen-heading">
-        <p className="eyebrow">Your reading space</p>
-        <h1>My Library</h1>
-        <p>Saved titles and books you have finished.</p>
-      </div>
+    <div className="screen screen--library">
       <LibraryBookList
-        title="Saved books"
+        title="Saved Books"
         books={savedBooks}
-        emptyMessage="Books you save will appear here."
+        emptyTitle="Save your favorite books!"
+        emptyMessage="When you save a book, it will appear here."
       />
       <LibraryBookList
-        title="Finished books"
+        title="Finished"
         books={finishedBooks}
-        emptyMessage="Finished audio books will appear here."
+        emptyTitle="Done and dusted!"
+        emptyMessage="When you finish a book, you can find it here later."
       />
     </div>
   );
 }
 
-function LibraryBookList({ title, books, emptyMessage }) {
+function LibraryBookList({ title, books, emptyTitle, emptyMessage }) {
   return (
     <section className="book-section library-section">
-      <div className="book-section__heading">
+      <div className="library-section__heading">
         <h2>{title}</h2>
+        <span>
+          {books.length} {books.length === 1 ? "item" : "items"}
+        </span>
       </div>
       {books.length ? (
         <div className="book-row">
@@ -57,7 +57,10 @@ function LibraryBookList({ title, books, emptyMessage }) {
           ))}
         </div>
       ) : (
-        <p className="empty-copy">{emptyMessage}</p>
+        <div className="library-empty">
+          <h3>{emptyTitle}</h3>
+          <p>{emptyMessage}</p>
+        </div>
       )}
     </section>
   );

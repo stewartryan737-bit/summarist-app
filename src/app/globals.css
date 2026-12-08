@@ -190,7 +190,8 @@ button:disabled {
   color: #032b41;
 }
 
-.features__icon svg {
+.features__icon svg,
+.features__icon img {
   width: 60px;
   height: 60px;
 }
@@ -520,7 +521,8 @@ button:disabled {
     font-size: 14px;
   }
 
-  .features__icon svg {
+  .features__icon svg,
+  .features__icon img {
     width: 48px;
     height: 48px;
   }
@@ -1487,7 +1489,49 @@ button:disabled {
 }
 
 .library-section {
-  margin-top: 36px;
+  margin: 0 0 52px;
+}
+
+.library-section__heading {
+  margin-bottom: 14px;
+}
+
+.library-section__heading h2 {
+  margin-bottom: 8px;
+  color: #032b41;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.library-section__heading span {
+  color: #7a8589;
+  font-size: 14px;
+}
+
+.library-empty {
+  display: flex;
+  width: min(100%, 320px);
+  min-height: 100px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 16px;
+  border-radius: 12px;
+  background: #eff5f2;
+  color: #032b41;
+  text-align: center;
+}
+
+.library-empty h3 {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.library-empty p {
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 .empty-copy {
@@ -1560,15 +1604,15 @@ button:disabled {
   text-align: center;
 }
 
-.plan-features-row svg {
+.plan-features-row svg,
+.plan-features-row img {
   width: 48px;
   height: 48px;
   margin-bottom: 12px;
-  fill: none;
-  stroke: #032b41;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+}
+
+.plan-features-row svg {
+  fill: #032b41;
 }
 
 .plan-features-row p {

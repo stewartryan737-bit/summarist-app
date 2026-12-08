@@ -64,6 +64,10 @@ const iconPaths = {
 };
 
 function Icon({ name }) {
+  if (name === "fileText") {
+    return <Image src="/file.svg" alt="" width={60} height={60} />;
+  }
+
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
       {iconPaths[name]}
@@ -144,7 +148,7 @@ function Stat({ number, children }) {
 }
 
 export default function Home() {
-  const { openAuthModal, user } = useAuth();
+  const { openAuthModal, user, authLoading } = useAuth();
   const router = useRouter();
   const [activeHeading, setActiveHeading] = useState(0);
 
@@ -163,6 +167,13 @@ export default function Home() {
       openAuthModal("/for-you");
     }
   }
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      router.replace("/for-you");
+    }
+  }, [user, authLoading, router]);
+  if (authLoading || user) return null;
 
   return (
     <main>
