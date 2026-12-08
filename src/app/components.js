@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { searchBooks } from "../lib/books";
 import { useAuth } from "./providers";
@@ -260,7 +260,8 @@ export function SearchBar() {
   );
 }
 
-export function AppFrame({ pathname, children }) {
+export function AppFrame({ children }) {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user } = useAuth();
 
@@ -350,7 +351,7 @@ export function BookRow({ title, books, description }) {
       </div>
       {description && <p className="book-section__description">{description}</p>}
       <div className="book-row">
-        {books.map((book) => (
+        {books.slice(0, 5).map((book) => (
           <BookCard key={book.id} book={book} showSubtitle />
         ))}
       </div>
@@ -386,5 +387,59 @@ export function ErrorNotice({ children }) {
     <p className="notice notice--error" role="alert">
       {children}
     </p>
+  );
+}
+
+const footerGroups = [
+  {
+    title: "Actions",
+    links: ["Summarist Magazine", "Cancel Subscription", "Help", "Contact us"],
+  },
+  {
+    title: "Useful Links",
+    links: [
+      "Pricing",
+      "Summarist Business",
+      "Gift Cards",
+      "Authors & Publishers",
+    ],
+  },
+  {
+    title: "Company",
+    links: ["About", "Careers", "Partners", "Code of Conduct"],
+  },
+  {
+    title: "Other",
+    links: ["Sitemap", "Legal Notice", "Terms of Service", "Privacy Policies"],
+  },
+];
+
+export function SiteFooter() {
+  return (
+    <footer id="footer">
+      <div className="container">
+        <div className="row">
+          <div className="footer__top--wrapper">
+            {footerGroups.map((group) => (
+              <div className="footer__block" key={group.title}>
+                <h2 className="footer__link--title">{group.title}</h2>
+                <ul>
+                  {group.links.map((link) => (
+                    <li className="footer__link--wrapper" key={link}>
+                      <span className="footer__link">{link}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="footer__copyright--wrapper">
+            <div className="footer__copyright">
+              Copyright &copy; 2026 Summarist.
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

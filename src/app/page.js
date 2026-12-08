@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "./providers";
+import { SiteFooter } from "./components";
 
 const iconPaths = {
   fileText: (
@@ -22,12 +23,13 @@ const iconPaths = {
   ),
   audio: (
     <>
-      <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+      <rect x="9" y="2" width="6" height="12" rx="3" />
       <path
-        d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"
+        d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
     </>
   ),
@@ -129,30 +131,6 @@ const reviews = [
         great overview of the book&apos;s content.
       </>
     ),
-  },
-];
-
-const footerGroups = [
-  {
-    title: "Actions",
-    links: ["Summarist Magazine", "Cancel Subscription", "Help", "Contact us"],
-  },
-  {
-    title: "Useful Links",
-    links: [
-      "Pricing",
-      "Summarist Business",
-      "Gift Cards",
-      "Authors & Publishers",
-    ],
-  },
-  {
-    title: "Company",
-    links: ["About", "Careers", "Partners", "Code of Conduct"],
-  },
-  {
-    title: "Other",
-    links: ["Sitemap", "Legal Notice", "Terms of Service", "Privacy Policies"],
   },
 ];
 
@@ -445,31 +423,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer id="footer">
-        <div className="container">
-          <div className="row">
-            <div className="footer__top--wrapper">
-              {footerGroups.map((group) => (
-                <div className="footer__block" key={group.title}>
-                  <h2 className="footer__link--title">{group.title}</h2>
-                  <ul>
-                    {group.links.map((link) => (
-                      <li className="footer__link--wrapper" key={link}>
-                        <span className="footer__link">{link}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <div className="footer__copyright--wrapper">
-              <div className="footer__copyright">
-                Copyright &copy; 2023 Summarist.
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
