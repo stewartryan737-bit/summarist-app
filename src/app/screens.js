@@ -58,11 +58,7 @@ function ForYouScreen() {
 
   return (
     <div className="screen screen--for-you">
-      <div className="screen-heading">
-        <p className="eyebrow">Good morning</p>
-        <h1>What will you learn today?</h1>
-        <p>Explore bite-sized ideas from books you can read or listen to.</p>
-      </div>
+      <h1 className="screen-heading">Selected just for you</h1>
 
       {errorMessage && <ErrorNotice>{errorMessage}</ErrorNotice>}
 
@@ -77,20 +73,9 @@ function ForYouScreen() {
           {selectedBook && (
             <section className="featured-book">
               <div className="featured-book__copy">
-                <p className="eyebrow">Featured title</p>
-                <h2>{selectedBook.title}</h2>
                 <p className="featured-book__subtitle">
                   {selectedBook.subTitle}
                 </p>
-                <p className="featured-book__author">
-                  {selectedBook.author}
-                </p>
-                <p className="featured-book__summary">
-                  {selectedBook.bookDescription}
-                </p>
-                <Link className="btn featured-book__button" href={`/book/${selectedBook.id}`}>
-                  Explore this book
-                </Link>
               </div>
               <Link
                 className="featured-book__cover-link"
@@ -102,13 +87,21 @@ function ForYouScreen() {
                   <span className="book-pill">Premium</span>
                 )}
               </Link>
+              <div className="featured-book__details">
+                <h2>{selectedBook.title}</h2>
+                <p className="featured-book__author">{selectedBook.author}</p>
+                <Link className="featured-book__button" href={`/book/${selectedBook.id}`}>
+                  <span aria-hidden="true">▶</span>
+                  Explore this book
+                </Link>
+              </div>
             </section>
           )}
           {!selectedBook && (
             <p className="notice">There is no featured book right now.</p>
           )}
-          <BookRow title="Recommended for you" books={recommendedBooks} />
-          <BookRow title="Suggested for you" books={suggestedBooks} />
+          <BookRow title="Recommended For You" books={recommendedBooks} description="We think you'll like these" />
+          <BookRow title="Suggested Books" books={suggestedBooks} description="Browse those books" />
         </>
       )}
     </div>

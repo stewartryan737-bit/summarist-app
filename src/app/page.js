@@ -34,12 +34,30 @@ const iconPaths = {
   star: (
     <path d="m12 2 3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.76l-6.18 3.24L7 14.13 2 9.26l6.91-1L12 2Z" />
   ),
-  starHalf: <path d="m12 2 3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.76V2Z" />,
+  starHalf: (
+    <>
+      <path d="M12 2v15.76l-6.18 3.24L7 14.13 2 9.26l6.91-1L12 2Z" />
+      <path
+        d="m12 2 3.09 6.26 6.91 1-5 4.87 1.18 6.87L12 17.76l-6.18 3.24L7 14.13 2 9.26l6.91-1L12 2Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
   crown: (
     <path d="m2 7 5 4 5-7 5 7 5-4-2 13H4L2 7Zm3.7 11h12.6l.9-6-3.8 3-4.4-6.16L6.6 15l-3.5-2.8.6 5.8Z" />
   ),
   leaf: (
-    <path d="M20.9 3.1C12.8 2.8 6.6 4.1 4 7.7c-2.2 3-.8 7.1 2.3 7.8 2.5.6 4.4-1.1 5.7-3.1-1.8 4.4-5.3 6.2-8 7.6l.9 1.7c4.8-2.5 8.3-5.2 10.1-10.2 1.2-3.2 3.1-5.2 5.9-6.7Z" />
+    <path
+      d="M20 3C10 3 4 5 4 14c0 3 2 5 5 5 8 0 11-7 11-16ZM4 22c1-5 4-9 10-12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   ),
 };
 
@@ -211,10 +229,23 @@ export default function Home() {
                   <br className="remove--tablet" />
                   and even people who don&apos;t like to read.
                 </p>
-                <button className="btn home__cta--btn" type="button" onClick={openApp}>
-                  {user ? "Go to your books" : "Get started"}
+                <button
+                  className="btn home__cta--btn"
+                  type="button"
+                  onClick={openApp}
+                >
+                  {user ? "Go to your books" : "Login"}
                 </button>
               </div>
+              <figure className="landing__image--mask">
+                <Image
+                  src="/images/login-illustration.png"
+                  alt=""
+                  width={779}
+                  height={740}
+                  priority
+                />
+              </figure>
             </div>
           </div>
         </div>
@@ -238,22 +269,34 @@ export default function Home() {
 
             <div className="statistics__wrapper">
               <div className="statistics__content--header">
-                <div className={`statistics__heading${activeHeading === 0 ? " statistics__heading--active" : ""}`}>
+                <div
+                  className={`statistics__heading${activeHeading === 0 ? " statistics__heading--active" : ""}`}
+                >
                   Enhance your knowledge
                 </div>
-                <div className={`statistics__heading${activeHeading === 1 ? " statistics__heading--active" : ""}`}>
+                <div
+                  className={`statistics__heading${activeHeading === 1 ? " statistics__heading--active" : ""}`}
+                >
                   Achieve greater success
                 </div>
-                <div className={`statistics__heading${activeHeading === 2 ? " statistics__heading--active" : ""}`}>
+                <div
+                  className={`statistics__heading${activeHeading === 2 ? " statistics__heading--active" : ""}`}
+                >
                   Improve your health
                 </div>
-                <div className={`statistics__heading${activeHeading === 3 ? " statistics__heading--active" : ""}`}>
+                <div
+                  className={`statistics__heading${activeHeading === 3 ? " statistics__heading--active" : ""}`}
+                >
                   Develop better parenting skills
                 </div>
-                <div className={`statistics__heading${activeHeading === 4 ? " statistics__heading--active" : ""}`}>
+                <div
+                  className={`statistics__heading${activeHeading === 4 ? " statistics__heading--active" : ""}`}
+                >
                   Increase happiness
                 </div>
-                <div className={`statistics__heading${activeHeading === 5 ? " statistics__heading--active" : ""}`}>
+                <div
+                  className={`statistics__heading${activeHeading === 5 ? " statistics__heading--active" : ""}`}
+                >
                   Be the best version of yourself!
                 </div>
               </div>
@@ -287,16 +330,34 @@ export default function Home() {
                 </Stat>
               </div>
               <div className="statistics__content--header statistics__content--header-second">
-                <div className="statistics__heading">Expand your learning</div>
-                <div className="statistics__heading">Accomplish your goals</div>
-                <div className="statistics__heading">
+                <div
+                  className={`statistics__heading${activeHeading === 0 ? " statistics__heading--active" : ""}`}
+                >
+                  Expand your learning
+                </div>
+                <div
+                  className={`statistics__heading${activeHeading === 1 ? " statistics__heading--active" : ""}`}
+                >
+                  Accomplish your goals
+                </div>
+                <div
+                  className={`statistics__heading${activeHeading === 2 ? " statistics__heading--active" : ""}`}
+                >
                   Strengthen your vitality
                 </div>
-                <div className="statistics__heading">
+                <div
+                  className={`statistics__heading${activeHeading === 3 ? " statistics__heading--active" : ""}`}
+                >
                   Become a better caregiver
                 </div>
-                <div className="statistics__heading">Improve your mood</div>
-                <div className="statistics__heading">
+                <div
+                  className={`statistics__heading${activeHeading === 4 ? " statistics__heading--active" : ""}`}
+                >
+                  Improve your mood
+                </div>
+                <div
+                  className={`statistics__heading${activeHeading === 5 ? " statistics__heading--active" : ""}`}
+                >
                   Maximize your abilities
                 </div>
               </div>
@@ -314,7 +375,15 @@ export default function Home() {
                 <article className="review" key={review.name}>
                   <div className="review__header">
                     <div className="review__name">{review.name}</div>
-                    <div className="review__stars" role="img" aria-label="Star">
+                    <div
+                      className="review__stars"
+                      role="img"
+                      aria-label="5 out of 5 stars"
+                    >
+                      <Icon name="star" />
+                      <Icon name="star" />
+                      <Icon name="star" />
+                      <Icon name="star" />
                       <Icon name="star" />
                     </div>
                   </div>
@@ -323,8 +392,12 @@ export default function Home() {
               ))}
             </div>
             <div className="reviews__btn--wrapper">
-              <button className="btn home__cta--btn" type="button" onClick={openApp}>
-                {user ? "Go to your books" : "Get started"}
+              <button
+                className="btn home__cta--btn"
+                type="button"
+                onClick={openApp}
+              >
+                {user ? "Go to your books" : "Login"}
               </button>
             </div>
           </div>
@@ -347,6 +420,9 @@ export default function Home() {
               </div>
               <div className="numbers">
                 <div className="numbers__icon numbers__star--icon">
+                  <Icon name="star" />
+                  <Icon name="star" />
+                  <Icon name="star" />
                   <Icon name="star" />
                   <Icon name="starHalf" />
                 </div>

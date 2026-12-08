@@ -8,9 +8,21 @@ import { searchBooks } from "../lib/books";
 import { useAuth } from "./providers";
 
 function NavIcon({ children }) {
+  const paths = {
+    home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></>,
+    library: <path d="M6 3h12v18l-6-4-6 4V3Z" />,
+    highlights: <><path d="m4 16 10-10 4 4L8 20H4v-4ZM13 7l4 4" /><path d="m16 4 2-2 4 4-2 2" /></>,
+    search: <><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></>,
+    settings: <><circle cx="12" cy="12" r="3" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" /><circle cx="12" cy="12" r="8" /></>,
+    help: <><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-1 .8-1.6 1.2-1.6 2.6M12 17h.01" /></>,
+    logout: <><path d="M10 4H4v16h6M14 8l4 4-4 4M8 12h10" /></>,
+  };
+
   return (
     <span className="sidebar__icon" aria-hidden="true">
-      {children}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        {paths[children]}
+      </svg>
     </span>
   );
 }
@@ -30,7 +42,11 @@ function SidebarLink({ href, icon, children, active, onClick }) {
 
 function DisabledSidebarItem({ icon, children }) {
   return (
-    <button className="sidebar__link sidebar__link--disabled" type="button" disabled>
+    <button
+      className="sidebar__link sidebar__link--disabled"
+      type="button"
+      disabled
+    >
       <NavIcon>{icon}</NavIcon>
       <span>{children}</span>
     </button>
@@ -53,6 +69,16 @@ export function Sidebar({ pathname, onNavigate, isOpen }) {
 
   return (
     <aside className={`sidebar${isOpen ? " sidebar--mobile-open" : ""}`}>
+      {isOpen && (
+        <button
+          className="mobile-menu-button"
+          type="button"
+          aria-label="Close navigation"
+          onClick={onNavigate}
+        >
+          &times;
+        </button>
+      )}
       <Link href="/for-you" className="sidebar__brand" onClick={onNavigate}>
         <Image
           src="/images/summarist-logo.png"
@@ -63,28 +89,33 @@ export function Sidebar({ pathname, onNavigate, isOpen }) {
         />
       </Link>
       <nav className="sidebar__nav" aria-label="Main navigation">
-        <SidebarLink href="/for-you" icon="⌂" active={pathname === "/for-you"} onClick={onNavigate}>
+        <SidebarLink
+          href="/for-you"
+          icon="home"
+          active={pathname === "/for-you"}
+          onClick={onNavigate}
+        >
           For you
         </SidebarLink>
         <SidebarLink
           href="/library"
-          icon="▤"
+          icon="library"
           active={pathname === "/library"}
           onClick={onNavigate}
         >
-          Library
+          My Library
         </SidebarLink>
-        <DisabledSidebarItem icon="✧">Highlights</DisabledSidebarItem>
-        <DisabledSidebarItem icon="⌕">Search</DisabledSidebarItem>
+        <DisabledSidebarItem icon="highlights">Highlights</DisabledSidebarItem>
+        <DisabledSidebarItem icon="search">Search</DisabledSidebarItem>
         <SidebarLink
           href="/settings"
-          icon="⚙"
+          icon="settings"
           active={pathname === "/settings"}
           onClick={onNavigate}
         >
           Settings
         </SidebarLink>
-        <DisabledSidebarItem icon="?">Help &amp; Support</DisabledSidebarItem>
+        <DisabledSidebarItem icon="help">Help &amp; Support</DisabledSidebarItem>
       </nav>
       {logoutError && (
         <p className="form-message form-message--error" role="alert">
@@ -92,8 +123,12 @@ export function Sidebar({ pathname, onNavigate, isOpen }) {
         </p>
       )}
       {user ? (
-        <button className="sidebar__link sidebar__signout" type="button" onClick={handleLogout}>
-          <NavIcon>↪</NavIcon>
+        <button
+          className="sidebar__link sidebar__signout"
+          type="button"
+          onClick={handleLogout}
+        >
+          <NavIcon>logout</NavIcon>
           <span>Log out</span>
         </button>
       ) : (
@@ -102,7 +137,7 @@ export function Sidebar({ pathname, onNavigate, isOpen }) {
           type="button"
           onClick={() => openAuthModal("/for-you")}
         >
-          <NavIcon>↪</NavIcon>
+          <NavIcon>logout</NavIcon>
           <span>Log in</span>
         </button>
       )}
@@ -168,24 +203,38 @@ export function SearchBar() {
   }
 
   return (
-    <div className="search-box">
+    <div className="search-content">
       <label className="search-box__label" htmlFor="book-search">
         Search books
       </label>
-      <span className="search-box__icon" aria-hidden="true">⌕</span>
+      <span className="search-box__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+          <circle cx="10" cy="10" r="6" />
+          <path d="m15 15 5 5" />
+        </svg>
+      </span>
       <input
         id="book-search"
         type="search"
         value={search}
         onChange={handleSearchChange}
-        placeholder="Search by title or author"
+        placeholder="Search for books"
         autoComplete="off"
       />
       {search.trim() && (
-        <div className="search-results" role="listbox" aria-label="Search results">
-          {isLoading && <p className="search-results__message">Searching books...</p>}
+        <div
+          className="search-results"
+          role="listbox"
+          aria-label="Search results"
+        >
+          {isLoading && (
+            <p className="search-results__message">Searching books...</p>
+          )}
           {errorMessage && (
-            <p className="search-results__message form-message--error" role="alert">
+            <p
+              className="search-results__message form-message--error"
+              role="alert"
+            >
               {errorMessage}
             </p>
           )}
@@ -216,14 +265,14 @@ export function AppFrame({ pathname, children }) {
   const { user } = useAuth();
 
   return (
-    <div className="app-shell">
+    <div id="_next">
       <Sidebar
         pathname={pathname}
         isOpen={mobileMenuOpen}
         onNavigate={() => setMobileMenuOpen(false)}
       />
       <div className="app-main">
-        <header className="app-header">
+        <header className="search-wrapper">
           <button
             className="mobile-menu-button"
             type="button"
@@ -270,7 +319,7 @@ export function BookCover({ book, className = "" }) {
   );
 }
 
-export function BookCard({ book }) {
+export function BookCard({ book, showSubtitle = false }) {
   return (
     <Link className="book-card" href={`/book/${book.id}`}>
       <span className="book-card__cover-wrap">
@@ -281,6 +330,7 @@ export function BookCard({ book }) {
       </span>
       <span className="book-card__title">{book.title}</span>
       <span className="book-card__author">{book.author}</span>
+      {showSubtitle && book.subTitle && <span className="book-card__subtitle">{book.subTitle}</span>}
       <span className="book-card__rating">
         <span aria-hidden="true">★</span> {book.averageRating || "—"}
       </span>
@@ -288,7 +338,7 @@ export function BookCard({ book }) {
   );
 }
 
-export function BookRow({ title, books }) {
+export function BookRow({ title, books, description }) {
   if (!books.length) {
     return null;
   }
@@ -297,11 +347,11 @@ export function BookRow({ title, books }) {
     <section className="book-section">
       <div className="book-section__heading">
         <h2>{title}</h2>
-        <span>{books.length} titles</span>
       </div>
+      {description && <p className="book-section__description">{description}</p>}
       <div className="book-row">
         {books.map((book) => (
-          <BookCard key={book.id} book={book} />
+          <BookCard key={book.id} book={book} showSubtitle />
         ))}
       </div>
     </section>
