@@ -155,7 +155,9 @@ export function AuthProvider({ children }) {
             }));
           },
           (error) => {
-            setFirebaseError(`Account details could not be loaded: ${error.message}`);
+            setFirebaseError(
+              `Account details could not be loaded: ${error.message}`,
+            );
           },
         );
 
@@ -170,7 +172,9 @@ export function AuthProvider({ children }) {
             }));
           },
           (error) => {
-            setFirebaseError(`Saved books could not be loaded: ${error.message}`);
+            setFirebaseError(
+              `Saved books could not be loaded: ${error.message}`,
+            );
           },
         );
 
@@ -185,7 +189,9 @@ export function AuthProvider({ children }) {
             }));
           },
           (error) => {
-            setFirebaseError(`Finished books could not be loaded: ${error.message}`);
+            setFirebaseError(
+              `Finished books could not be loaded: ${error.message}`,
+            );
           },
         );
       })
@@ -283,7 +289,9 @@ export function AuthProvider({ children }) {
       }
 
       if (!book?.id) {
-        throw new Error("This book cannot be marked finished because it has no ID.");
+        throw new Error(
+          "This book cannot be marked finished because it has no ID.",
+        );
       }
 
       const { db } = requireServices();
@@ -371,19 +379,24 @@ export function AuthProvider({ children }) {
 
 function getFriendlyAuthError(error) {
   const messages = {
-    "auth/email-already-in-use": "That email already has an account. Try logging in.",
+    "auth/email-already-in-use":
+      "That email already has an account. Try logging in.",
     "auth/invalid-email": "Enter a valid email address.",
     "auth/invalid-credential": "The email or password is not correct.",
     "auth/user-not-found": "We could not find an account with that email.",
     "auth/wrong-password": "The password is not correct.",
     "auth/weak-password": "Choose a password with at least 6 characters.",
-    "auth/popup-closed-by-user": "The Google sign-in window was closed before finishing.",
+    "auth/popup-closed-by-user":
+      "The Google sign-in window was closed before finishing.",
     "auth/operation-not-allowed":
       "This sign-in method is not enabled in the Firebase console yet.",
-    "auth/network-request-failed": "Check your internet connection and try again.",
+    "auth/network-request-failed":
+      "Check your internet connection and try again.",
   };
 
-  return messages[error.code] || error.message || "Sign-in could not be completed.";
+  return (
+    messages[error.code] || error.message || "Sign-in could not be completed."
+  );
 }
 
 function AuthModal() {
@@ -498,13 +511,48 @@ function AuthModal() {
               ? "Create your account"
               : mode === "forgot"
                 ? "Reset your password"
-                : "Welcome back"}
+                : "Log in to Summarist"}
           </h2>
-          <p className="muted-copy">
-            {mode === "forgot"
-              ? "We will send you a link to reset your password."
-              : "Read or listen to the ideas that matter."}
-          </p>
+          {mode === "forgot" && (
+            <p className="muted-copy">
+              We will send you a link to reset your password.
+            </p>
+          )}
+          {mode !== "forgot" && (
+            <>
+              <button
+                type="button"
+                className="guest-login"
+                disabled={isSubmitting}
+                onClick={() => finishSignIn(loginAsGuest)}
+              >
+                Login as a Guest
+              </button>
+
+              <div className="auth-divider">
+                <span>or</span>
+              </div>
+
+              <button
+                type="button"
+                className="google-login"
+                disabled={isSubmitting}
+                onClick={() => finishSignIn(loginWithGoogle)}
+              >
+                <Image
+                  src="/images/google-icon.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                />
+                Login with Google
+              </button>
+
+              <div className="auth-divider">
+                <span>or</span>
+              </div>
+            </>
+          )}
           <form onSubmit={handleSubmit} className="auth-form">
             <label htmlFor="auth-email">Email</label>
             <input
@@ -513,7 +561,7 @@ function AuthModal() {
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
+              placeholder="Email Address"
               required
             />
             {mode !== "forgot" && (
@@ -528,11 +576,12 @@ function AuthModal() {
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   minLength={6}
-                  placeholder="At least 6 characters"
+                  placeholder="Password"
                   required
                 />
               </>
             )}
+
             {errorMessage && (
               <p className="form-message form-message--error" role="alert">
                 {errorMessage}
@@ -553,7 +602,6 @@ function AuthModal() {
                     : "Log in"}
             </button>
           </form>
-
           {mode === "login" && (
             <button
               type="button"
@@ -567,35 +615,6 @@ function AuthModal() {
               Forgot password?
             </button>
           )}
-
-          {mode !== "forgot" && (
-            <>
-              <div className="auth-divider"><span>or</span></div>
-              <button
-                type="button"
-                className="google-login"
-                disabled={isSubmitting}
-                onClick={() => finishSignIn(loginWithGoogle)}
-              >
-                <Image
-                  src="/images/google-icon.png"
-                  alt=""
-                  width="20"
-                  height="20"
-                />
-                Continue with Google
-              </button>
-              <button
-                type="button"
-                className="guest-login"
-                disabled={isSubmitting}
-                onClick={() => finishSignIn(loginAsGuest)}
-              >
-                Continue as a guest
-              </button>
-            </>
-          )}
-
           <p className="auth-switch">
             {mode === "forgot" ? (
               <button
